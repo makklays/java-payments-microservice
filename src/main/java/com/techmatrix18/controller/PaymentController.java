@@ -17,6 +17,7 @@ import reactor.core.publisher.Flux;
  * @version 0.0.1
  * @since 05.01.2026
  */
+
 @RestController
 @RequestMapping(path = "/api/v1/payments", produces = "application/json")
 @CrossOrigin(origins = "*")
@@ -29,8 +30,8 @@ public class PaymentController {
         this.accountService = accountService;
     }
 
-    @GetMapping("/status")
-    public String getPaymentStatus() {
+    @GetMapping("/test")
+    public String getTest() {
         return "Payment service is running.";
     }
 
