@@ -1,4 +1,6 @@
 # Java Payments Microservice
+**Author:** Alexander Kuziv  
+**Project:** <a href="https://github.com/makklays/secure-credit-hub">Secure Credit Hub</a>
 
 SEPA transfers, Bizum transfers, Internal transfers and Accounts 
 
