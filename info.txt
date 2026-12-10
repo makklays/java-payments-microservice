@@ -2,6 +2,24 @@
 Для запуска этого микросервиса используем команду:
 # docker run --env-file .env -p 8082:8082 payments-service
 
+
+# 1. Собираем свежий JAR из ваших новых .java файлов
+mvn clean package -DskipTests
+eval $(minikube docker-env)
+docker build -t makklays/payments-service:latest .
+kubectl apply -f k8s/
+kubectl delete pods -l app=payments-service
+kubectl get pods -l app=payments-service
+
+-----------------
+
+# Если сервис внутри кластера слушает порт 8094:
+kubectl port-forward svc/payments-service 8094:8094
+
+# (Если внутри кластера сервис слушает порт 8080, то пробрасывайте так):
+# kubectl port-forward svc/payments-service 8094:8080
+
+-----------------
 Отдельно поднимается докер контейнер с PostgreSQL базой данных.
 Запускается Docker container c PostgreSQL 12 (localhost:5432)
 Создается база данных ms_payments с пользователем admin (пароль: admin)

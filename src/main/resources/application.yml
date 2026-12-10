@@ -1,38 +1,49 @@
 
+# Список микросервисов, на которые будет перенаправлять запросы API Gateway.
+microservices:
+  oauth2-url: ${OAUTH2_SERVICE_URL:http://oauth2-service:8091}
+  currency-url: ${CURRENCIES_SERVICE_URL:http://currencies-service:8092}
+  credit-cards-url: ${CREDIT_CARD_SERVICE_URL:http://credit-card-service:8093}
+  payments-url: ${PAYMENTS_SERVICE_URL:http://payments-service:8094}
+  monitoring-url: ${MONITORING_SERVICE_URL:http://monitoring-service:8095}
+  aggregate-url: ${AGGREGATE_SERVICE_URL:http://aggregate-service:8096}
+
 spring:
   application:
     name: payments-service
   profiles:
-    active: dev
+    active: ${SPRING_PROFILES_ACTIVE:dev}
 
   r2dbc:
-    url: r2dbc:postgresql://localhost:5432/ms_payments
-    username: admin
-    password: admin
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ms_payments}
+    username: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:admin}
 
   flyway:
     enabled: true
-    url: jdbc:postgresql://localhost:5432/ms_payments
-    user: admin
-    password: admin
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ms_payments}
+    user: ${DB_USERNAME:admin}
+    password: ${DB_PASSWORD:admin}
     locations: classpath:db/migration
     baseline-on-migrate: true
 
-#eureka:
-#  client:
-#    service-url:
-#      defaultZone: http://localhost:8761/eureka/
-#    register-with-eureka: true
-#    fetch-registry: true
+  kafka:
+    enabled: ${KAFKA_ENABLED:true}
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    topic:
+      card-transactions: card-transactions-topic
 
 management:
   endpoints:
     web:
       exposure:
         include: "*"
+  health:
+    rabbit:
+      enabled: false
 
 server:
-  port: 8082
+  port: ${SERVER_PORT:8094}
 
 # for Actuator /info
 info:

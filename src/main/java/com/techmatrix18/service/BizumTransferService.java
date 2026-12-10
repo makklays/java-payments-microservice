@@ -6,8 +6,6 @@ import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
-import java.time.LocalDateTime;
-
 /**
  * Service class for managing Bizum transfers.
  *
@@ -16,6 +14,7 @@ import java.time.LocalDateTime;
  * @version 0.0.1
  * @since 05.01.2026
  */
+
 @Service
 public class BizumTransferService {
     private final BizumTransferRepository bizumTransferRepo;
